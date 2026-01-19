@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard</title>
+  <style>
+    :root{
+      --bg:#0f172a; --card:#111c33; --text:#e5e7eb; --muted:#9ca3af; --accent:#22c55e; --border:#ffffff18;
+    }
+    body.light{
+      --bg:#f3f4f6; --card:#ffffff; --text:#0f172a; --muted:#6b7280; --accent:#7c3aed; --border:#00000014;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui;}
+    body{background:var(--bg); color:var(--text); min-height:100vh;}
+
+    /* Main grid layout */
+    .app{
+      display:grid;
+      grid-template-columns:220px 1fr;
+      grid-template-rows:auto 1fr;
+      gap:14px;
+      padding:14px;
+    }
+
+    /* Sidebar */
+    .sidebar{
+      grid-row:1 / 3;
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:14px;
+    }
+    .sidebar h2{font-size:16px;margin-bottom:12px;}
+    .sidebar a{
+      display:block;
+      padding:10px;
+      margin:6px 0;
+      border-radius:10px;
+      color:var(--muted);
+      text-decoration:none;
+      border:1px solid transparent;
+    }
+    .sidebar a:hover{border-color:var(--border); color:var(--text);}
+
+    /* Header */
+    .header{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:14px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .header p{color:var(--muted); font-size:13px;}
+    .btn{
+      padding:10px 12px;
+      border-radius:10px;
+      border:1px solid var(--border);
+      background:transparent;
+      color:var(--text);
+      cursor:pointer;
+    }
+    .btn:hover{border-color:var(--accent);}
+
+    /* Content grid */
+    .content{
+      display:grid;
+      gap:14px;
+      align-content:start;
+    }
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(3, minmax(0, 1fr));
+      gap:14px;
+    }
+    .card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:14px;
+    }
+    .card h3{font-size:14px;margin-bottom:6px;}
+    .card .num{font-size:22px;font-weight:700;color:var(--accent);}
+    .table{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:14px;
+      overflow:auto;
+    }
+    table{width:100%; border-collapse:collapse; font-size:13px;}
+    th,td{padding:10px; text-align:left; border-bottom:1px solid var(--border);}
+    th{color:var(--muted); font-weight:600;}
+
+    /* Responsive */
+    @media (max-width:850px){
+      .app{grid-template-columns:1fr; grid-template-rows:auto auto 1fr;}
+      .sidebar{grid-row:auto;}
+      .cards{grid-template-columns:1fr;}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <h2>Admin Panel</h2>
+      <a href="#">Dashboard</a>
+      <a href="#">Users</a>
+      <a href="#">Reports</a>
+      <a href="#">Settings</a>
+    </aside>
+
+    <header class="header">
+      <div>
+        <h1 style="font-size:18px;">Dashboard</h1>
+        <p>CSS Grid layout + Dynamic theme switching</p>
+      </div>
+      <button class="btn" id="themeBtn">Toggle Theme</button>
+    </header>
+
+    <main class="content">
+      <section class="cards">
+        <div class="card">
+          <h3>Total Users</h3>
+          <div class="num">1,250</div>
+          <p style="color:var(--muted);font-size:13px;">Active this month</p>
+        </div>
+        <div class="card">
+          <h3>Revenue</h3>
+          <div class="num">₹52,300</div>
+          <p style="color:var(--muted);font-size:13px;">This month</p>
+        </div>
+        <div class="card">
+          <h3>Tickets</h3>
+          <div class="num">37</div>
+          <p style="color:var(--muted);font-size:13px;">Pending</p>
+        </div>
+      </section>
+
+      <section class="table">
+        <h3 style="margin-bottom:10px;">Recent Activity</h3>
+        <table>
+          <thead>
+            <tr><th>User</th><th>Action</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Rahul</td><td>Logged in</td><td>Success</td></tr>
+            <tr><td>Aisha</td><td>Updated profile</td><td>Success</td></tr>
+            <tr><td>Dev</td><td>Raised ticket</td><td>Pending</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // Dynamic theme switching with localStorage
+    const btn = document.getElementById("themeBtn");
+    const saved = localStorage.getItem("theme");
+    if (saved === "light") document.body.classList.add("light");
+
+    btn.addEventListener("click", () => {
+      document.body.classList.toggle("light");
+      localStorage.setItem("theme", document.body.classList.contains("light") ? "light" : "dark");
+    });
+  </script>
+</body>
+</html>
